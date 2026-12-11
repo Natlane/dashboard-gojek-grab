@@ -1,0 +1,128 @@
+================================================================================
+DASHBOARD ANALISIS SENTIMEN & POLA ULASAN GOJEK VS GRAB
+Dokumentasi Arsitektur Sistem & Panduan Pembuatan / Pengoperasian
+Universitas Sriwijaya — Big Data & NLP Analytics
+================================================================================
+
+1. RINGKASAN PROYEK
+--------------------------------------------------------------------------------
+Aplikasi web ini adalah dashboard analitik interaktif berbasis Python (Flask +
+Plotly) untuk membandingkan ulasan pengguna aplikasi Gojek dan Grab pada periode
+2024–2025 (total 200.000 baris ulasan mentah: 100.000 Gojek + 100.000 Grab).
+
+Fitur utama dashboard (6 tab):
+  - Ringkasan        : KPI utama (total ulasan, rata-rata rating, proporsi
+                       positif/negatif), tren volume bulanan, distribusi rating,
+                       dan top kategori topik.
+  - Distribusi Rating: Perbandingan skor bintang 1–5 beserta tabel persentase
+                       tiap platform.
+  - Tren Bulanan     : Dinamika volume ulasan dan pergerakan rata-rata rating
+                       dari bulan ke bulan.
+  - Sentimen & Model : Indikator sentimen berbasis rating (1-2 Negatif, 3 Netral,
+                       4-5 Positif), evaluasi baseline model TF-IDF + Multinomial
+                       Naive Bayes, serta Confusion Matrix interaktif.
+  - Kategori & Sampel: Klasifikasi topik multi-label berbasis kata kunci dan
+                       25 sampel ulasan teranonimkan dengan pencarian langsung.
+  - Kualitas Data    : Tabel rekonsiliasi proposal vs data aktual, log audit
+                       pipeline, dan checksum SHA-256 berkas sumber.
+
+
+2. ARSITEKTUR SISTEM
+--------------------------------------------------------------------------------
+Proyek ini menggunakan arsitektur Batch ETL -> Analytical Artifacts -> Web UI
+agar dashboard berjalan cepat tanpa memproses ulang ratusan ribu baris CSV pada
+setiap request browser.
+
+Alur data (Data Flow):
+
+  [Data_Gojek.zip] + [Data_Grab.zip]
+           |
+           v  (1) pipeline_etl.py
+  +----------------------------------------------------------+
+  | Ekstraksi ke raw_extracted/ & Audit SHA-256              |
+  | Standardisasi skema & anonimisasi user (SHA-1)           |
+  | Pembersihan teks & normalisasi slang (SLANG_MAP)         |
+  | Klasifikasi topik multi-label (CATEGORY_RULES)           |
+  | Agregasi terstruktur via PySpark (fallback ke Pandas)    |
+  +----------------------------------------------------------+
+           |
+           v  Menghasilkan folder output/
+  - output/clean_reviews.parquet   (dataset bersih untuk dashboard & ML)
+  - output/audit_summary.json      (metadata audit & SHA-256)
+  - output/agg_monthly.csv         (agregasi bulanan)
+  - output/agg_rating.csv          (agregasi rating)
+  - output/agg_categories.csv      (agregasi kategori topik)
+  - output/sample_300_anotasi.csv  (300 sampel terstratifikasi untuk anotasi)
+  - output/tabel_perbandingan_proposal_vs_aktual.csv
+           |
+           +------------------------------+
+           |                              |
+           v  (2) analisis_sentimen.py    |
+  +-----------------------------------+   |
+  | Deduplikasi teks per platform     |   |
+  | Split 80% Train / 20% Test        |   |
+  | TF-IDF (1-2 gram, max 15.000)     |   |
+  | Multinomial Naive Bayes           |   |
+  +-----------------------------------+   |
+           |                              |
+           v                              v
+  [output/evaluasi_model.json] ---------> (3) app.py (Flask + Plotly.js)
+                                               |
+                                               v
+                                      Browser (http://127.0.0.1:5000)
+
+Struktur Berkas Proyek:
+  - Data_Gojek.zip               : Dataset mentah ulasan Gojek (100.000 baris).
+  - Data_Grab.zip                : Dataset mentah ulasan Grab (100.000 baris).
+  - pipeline_etl.py              : Skrip ETL, audit, pembersihan, & agregasi.
+  - analisis_sentimen.py         : Skrip pelatihan & evaluasi baseline NLP.
+  - app.py                       : Server web Flask + antarmuka HTML/CSS/JS.
+  - requirements.txt             : Daftar pustaka Python yang dibutuhkan.
+  - output/                      : Seluruh hasil olahan siap pakai.
+  - Checklist Realisasi Proyek Analisis Sentimen Gojek & Grab.xlsx
+
+
+3. CARA MEMBUAT & MENJALANKAN DARI AWAL
+--------------------------------------------------------------------------------
+Prasyarat:
+  - Python 3.10 atau lebih baru.
+  - (Opsional) Java Runtime Environment (JRE) untuk PySpark; jika tidak ada,
+    pipeline_etl.py otomatis melakukan fallback ke Pandas dengan hasil identik.
+
+Langkah 1 — Siapkan Virtual Environment & Instalasi Dependensi
+  Buka terminal/PowerShell di folder proyek, lalu jalankan:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+
+  Daftar pustaka di requirements.txt:
+    pandas, numpy, pyspark, scikit-learn, flask, plotly, pyarrow, openpyxl
+
+Langkah 2 — Jalankan Pipeline ETL (pipeline_etl.py)
+  Tahap ini mengekstrak Data_Gojek.zip & Data_Grab.zip, melakukan audit SHA-256,
+  membersihkan teks, mengklasifikasikan topik, dan menyimpan hasil ke output/:
+
+    python pipeline_etl.py
+
+Langkah 3 — Jalankan Pelatihan & Evaluasi Model (analisis_sentimen.py)
+  Tahap ini membaca output/clean_reviews.parquet, melatih TF-IDF + Multinomial
+  Naive Bayes, dan menyimpan metrik serta confusion matrix ke
+  output/evaluasi_model.json:
+
+    python analisis_sentimen.py
+
+Langkah 4 — Jalankan Web Dashboard (app.py)
+  Tahap ini menjalankan server Flask lokal yang membaca artefak di output/:
+
+    python app.py
+
+  Buka browser dan akses:
+    http://127.0.0.1:5000
+
+Catatan:
+  - Jika folder output/ sudah tersedia (seperti pada paket ini), Anda dapat
+    langsung menjalankan Langkah 4 (python app.py) tanpa mengulang ETL.
+  - Saat berpindah tab, grafik Plotly dirender secara lazy menggunakan
+    Plotly.newPlot() dari spesifikasi JSON agar ukuran grafik selalu responsif.
+================================================================================

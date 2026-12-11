@@ -1,0 +1,69 @@
+{
+  "processed_at": "2026-12-07 21:51:21 WIB",
+  "processing_engine": "PySpark (local[*])",
+  "total_raw_rows": 200000,
+  "invalid_rows_dropped": 0,
+  "total_clean_rows": 200000,
+  "valid_nlp_text_rows": 197122,
+  "empty_text_rows_retained_for_rating": 2878,
+  "audit_gojek": {
+    "platform": "Gojek",
+    "file_name": "ulasan_com.gojek.app.csv",
+    "file_size_bytes": 10771654,
+    "sha256": "9b7f8e50737f9f17bce4ab8a44f7d2f8587deea86c6ad175e2579932cc22b524",
+    "raw_rows": 100000,
+    "raw_columns": 6,
+    "column_names": [
+      "Nama User",
+      "Ulasan",
+      "Rating",
+      "Tanggal",
+      "Likes",
+      "Versi App"
+    ],
+    "date_min": "2024-05-21 10:06:12",
+    "date_max": "2025-12-31 17:12:17",
+    "date_parse_failed": 0,
+    "rating_mean": 3.8447,
+    "rating_distribution": {
+      "1": 23178,
+      "2": 3554,
+      "3": 3534,
+      "4": 5083,
+      "5": 64651
+    },
+    "empty_or_null_reviews": 0,
+    "empty_or_null_app_version": 21910,
+    "exact_duplicate_rows": 0
+  },
+  "audit_grab": {
+    "platform": "Grab",
+    "file_name": "ulasan_com.grabtaxi.passenger.csv",
+    "file_size_bytes": 8920700,
+    "sha256": "cf5e1903be22b7bce83a45e0626917bb904cc5babf1332a9e76bb2db32fb4d45",
+    "raw_rows": 100000,
+    "raw_columns": 6,
+    "column_names": [
+      "Nama User",
+      "Ulasan",
+      "Rating",
+      "Tanggal",
+      "Likes",
+      "Versi App"
+    ],
+    "date_min": "2024-01-30 01:12:42",
+    "date_max": "2025-12-31 17:14:37",
+    "date_parse_failed": 0,
+    "rating_mean": 4.2235,
+    "rating_distribution": {
+      "1": 14578,
+      "2": 2633,
+      "3": 3025,
+      "4": 5392,
+      "5": 74372
+    },
+    "empty_or_null_reviews": 0,
+    "empty_or_null_app_version": 13770,
+    "exact_duplicate_rows": 0
+  }
+}

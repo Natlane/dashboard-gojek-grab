@@ -1,0 +1,64 @@
+{
+  "model": "TF-IDF (1-2 gram) + Multinomial Naive Bayes",
+  "total_valid_text_rows": 197122,
+  "deduplicated_text_rows_used": 112436,
+  "train_size": 89948,
+  "test_size": 22488,
+  "accuracy": 0.8644,
+  "labels": [
+    "Negatif",
+    "Netral",
+    "Positif"
+  ],
+  "confusion_matrix": [
+    [
+      7907,
+      0,
+      509
+    ],
+    [
+      969,
+      0,
+      185
+    ],
+    [
+      1384,
+      3,
+      11531
+    ]
+  ],
+  "classification_report": {
+    "Negatif": {
+      "precision": 0.770662768031189,
+      "recall": 0.9395199619771863,
+      "f1-score": 0.8467551938316557,
+      "support": 8416.0
+    },
+    "Netral": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1154.0
+    },
+    "Positif": {
+      "precision": 0.9432310838445808,
+      "recall": 0.8926304381483202,
+      "f1-score": 0.9172334248100863,
+      "support": 12918.0
+    },
+    "accuracy": 0.8643721095695482,
+    "macro avg": {
+      "precision": 0.5712979506252566,
+      "recall": 0.6107168000418355,
+      "f1-score": 0.587996206213914,
+      "support": 22488.0
+    },
+    "weighted avg": {
+      "precision": 0.8302453307032541,
+      "recall": 0.8643721095695482,
+      "f1-score": 0.8437883801575912,
+      "support": 22488.0
+    }
+  },
+  "catatan_metodologis": "Model dilatih menggunakan label sementara berbasis rating (1-2 Negatif, 3 Netral, 4-5 Positif) setelah penghapusan duplikasi teks untuk mencegah kebocoran data."
+}

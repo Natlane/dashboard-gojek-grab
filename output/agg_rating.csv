@@ -1,0 +1,11 @@
+platform,rating,sentiment_rating,count
+Gojek,1,Negatif,23178
+Gojek,2,Negatif,3554
+Gojek,3,Netral,3534
+Gojek,4,Positif,5083
+Gojek,5,Positif,64651
+Grab,1,Negatif,14578
+Grab,2,Negatif,2633
+Grab,3,Netral,3025
+Grab,4,Positif,5392
+Grab,5,Positif,74372

@@ -1,0 +1,7 @@
+Indikator,Gojek_Proposal,Gojek_Aktual,Grab_Proposal,Grab_Aktual,Keterangan_Perubahan
+Jumlah Baris Mentah,225002,100000,100000,100000,Menggunakan dataset Gojek 100.000 baris (2024-2025) agar setara dengan Grab.
+Rentang Tanggal Observasi,2021-11-05 s.d. 2024-02-02,2024-05-21 10:06:12 s.d. 2025-12-31 17:12:17,2024-01-30 s.d. 2025-12-31,2024-01-30 01:12:42 s.d. 2025-12-31 17:14:37,Rentang waktu kedua platform kini sejajar pada periode 2024-2025.
+Rating Rata-Rata Awal,3.93,3.8447,4.22,4.2235,Dihitung ulang langsung dari CSV mentah aktual.
+Ulasan Kosong / Null,79,0,0,0,Dipisahkan dari analisis NLP namun dipertahankan untuk statistik rating.
+Versi Aplikasi Kosong / Null,0,21910,13770,13770,Disimpan sebagai null tanpa imputasi buatan.
+Duplikasi Baris Identik,0,0,0,0,Verifikasi integritas baris mentah.

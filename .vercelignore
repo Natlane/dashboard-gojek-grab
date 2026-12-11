@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+Data_Gojek.zip
+Data_Grab.zip
+Dashboard_Sentimen_Gojek_Grab.zip
+*.xlsx
+raw_extracted/
+tidak perlu/
